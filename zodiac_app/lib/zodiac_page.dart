@@ -123,21 +123,25 @@ class _ZodiacPageState extends State<ZodiacPage>
   ];
 
   Map<String, dynamic>? getSign(int day, int month) {
-    for (final s in signsData) {
-      final int sDay = s['startDay'] as int;
-      final int sMonth = s['startMonth'] as int;
-      final int eDay = s['endDay'] as int;
-      final int eMonth = s['endMonth'] as int;
+  for (final s in signsData) {
+    final int sDay = s['startDay'] as int;
+    final int sMonth = s['startMonth'] as int;
+    final int eDay = s['endDay'] as int;
+    final int eMonth = s['endMonth'] as int;
 
+    if (sMonth == eMonth) {
+      // знак в пределах одного месяца (Козерог 1–19 января)
+      if (month == sMonth && day >= sDay && day <= eDay) return s;
+    } else {
       final bool inside = month > sMonth && month < eMonth;
       final bool afterStart = month == sMonth && day >= sDay;
       final bool beforeEnd = month == eMonth && day <= eDay;
-
       if (inside || afterStart || beforeEnd) return s;
     }
-    // 22.12 – 31.12 → Козерог
-    return signsData.firstWhere((s) => s['name'] == 'Козерог');
   }
+  // 22.12 – 31.12 → Козерог
+  return signsData.firstWhere((s) => s['name'] == 'Козерог');
+}
 
   Future<void> pickDate() async {
     final DateTime? picked = await showDatePicker(
